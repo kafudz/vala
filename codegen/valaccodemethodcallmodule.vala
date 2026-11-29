@@ -592,6 +592,11 @@ public class Vala.CCodeMethodCallModule : CCodeAssignmentModule {
 
 					emit_temp_var (temp_var);
 
+					// cast a special C return type before assigning it to the temp variable
+					if (get_ccode_type (m) != null && get_ccode_type (m) != get_ccode_name (m.return_type)) {
+						ccall_expr = new CCodeCastExpression (ccall_expr, get_ccode_name (m.return_type));
+					}
+
 					ccall_expr = new CCodeAssignment (temp_ref, ccall_expr);
 
 					requires_array_length = true;
