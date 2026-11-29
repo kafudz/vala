@@ -61,11 +61,9 @@ public abstract class Vala.TypeRegisterFunction {
 				cdecl = new CCodeDeclaration ("gsize");
 			}
 			cdecl.add_declarator (new CCodeVariableDeclarator (type_id_name + "__once", new CCodeConstant ("0")));
-			if (context.require_glib_version (2, 68)) {
-				cdecl.modifiers = CCodeModifiers.STATIC;
-			} else {
-				cdecl.modifiers = CCodeModifiers.STATIC | CCodeModifiers.VOLATILE;
-			}
+			// not volatile: g_once_init_enter() needs no such qualifier, and
+			// newer GLib headers warn when it is discarded
+			cdecl.modifiers = CCodeModifiers.STATIC;
 			type_block.add_statement (cdecl);
 		} else {
 			cdecl = new CCodeDeclaration ("GType");

@@ -4514,12 +4514,9 @@ public abstract class Vala.CCodeBaseModule : CodeGenerator {
 			if (context.require_glib_version (2, 80)) {
 				once_enter_call = new CCodeFunctionCall (new CCodeIdentifier ("g_once_init_enter_pointer"));
 				once_enter_call.add_argument (new CCodeConstant ("re"));
-			} else if (context.require_glib_version (2, 68)) {
-				once_enter_call	= new CCodeFunctionCall (new CCodeIdentifier ("g_once_init_enter"));
-				once_enter_call.add_argument (new CCodeConstant ("(gsize*) re"));
 			} else {
 				once_enter_call = new CCodeFunctionCall (new CCodeIdentifier ("g_once_init_enter"));
-				once_enter_call.add_argument (new CCodeConstant ("(volatile gsize*) re"));
+				once_enter_call.add_argument (new CCodeConstant ("(gsize*) re"));
 			}
 			ccode.open_if (once_enter_call);
 
@@ -4535,13 +4532,9 @@ public abstract class Vala.CCodeBaseModule : CodeGenerator {
 				once_leave_call = new CCodeFunctionCall (new CCodeIdentifier ("g_once_init_leave_pointer"));
 				once_leave_call.add_argument (new CCodeConstant ("re"));
 				once_leave_call.add_argument (new CCodeConstant ("val"));
-			} else if (context.require_glib_version (2, 68)) {
-				once_leave_call	= new CCodeFunctionCall (new CCodeIdentifier ("g_once_init_leave"));
-				once_leave_call.add_argument (new CCodeConstant ("(gsize*) re"));
-				once_leave_call.add_argument (new CCodeConstant ("(gsize) val"));
 			} else {
 				once_leave_call = new CCodeFunctionCall (new CCodeIdentifier ("g_once_init_leave"));
-				once_leave_call.add_argument (new CCodeConstant ("(volatile gsize*) re"));
+				once_leave_call.add_argument (new CCodeConstant ("(gsize*) re"));
 				once_leave_call.add_argument (new CCodeConstant ("(gsize) val"));
 			}
 			ccode.add_expression (once_leave_call);
