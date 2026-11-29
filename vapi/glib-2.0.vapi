@@ -3526,10 +3526,10 @@ namespace GLib {
 		[CCode (cname = "g_get_user_state_dir")]
 		public static unowned string get_user_state_dir ();
 		[Version (since = "2.6")]
-		[CCode (cname = "g_get_system_data_dirs", array_length = false, array_null_terminated = true)]
+		[CCode (cname = "g_get_system_data_dirs", array_length = false, array_null_terminated = true, type = "const gchar* const*")]
 		public static unowned string[] get_system_data_dirs ();
 		[Version (since = "2.6")]
-		[CCode (cname = "g_get_system_config_dirs", array_length = false, array_null_terminated = true)]
+		[CCode (cname = "g_get_system_config_dirs", array_length = false, array_null_terminated = true, type = "const gchar* const*")]
 		public static unowned string[] get_system_config_dirs ();
 		[Version (since = "2.8")]
 		[CCode (cname = "g_get_host_name")]
@@ -6339,7 +6339,7 @@ namespace GLib {
 		[CCode (cname = "bind_textdomain_codeset", cheader_filename = "glib/gi18n-lib.h")]
 		public static unowned string? bind_textdomain_codeset (string domainname, string? codeset);
 		[Version (since = "2.6")]
-		[CCode (cname = "g_get_language_names", array_length = false, array_null_terminated = true)]
+		[CCode (cname = "g_get_language_names", array_length = false, array_null_terminated = true, type = "const gchar* const*")]
 		public static unowned string[] get_language_names ();
 		[Version (since = "2.58")]
 		[CCode (cname = "g_get_language_names_with_category", array_length = false, array_null_terminated = true)]
