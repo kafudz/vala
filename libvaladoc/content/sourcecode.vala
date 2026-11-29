@@ -71,6 +71,8 @@ public class Valadoc.Content.SourceCode : ContentElement, Inline {
 				return "xml";
 			case Language.C:
 				return "c";
+			default:
+				break;
 			}
 
 			assert_not_reached ();
