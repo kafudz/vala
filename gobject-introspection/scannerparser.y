@@ -186,7 +186,7 @@ cdirective_free (CDirective *directive)
 
 %}
 
-%error-verbose
+%define parse.error verbose
 %union {
   char *str;
   GList *list;
